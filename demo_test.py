@@ -18,12 +18,25 @@ def exercise(browser, pdf=None):
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.set_default_timeout(7000)
         teacher.goto(base)
+        with teacher.expect_popup() as opened:
+            teacher.locator("#invite").click()
+        preview = opened.value
+        expect(preview).to_have_url(base+"/eleve")
+        preview.close()
         student.goto(base+"/eleve")
-        expect(teacher.locator("#people")).to_have_text("1 en ligne")
+        expect(teacher.locator('#people')).not_to_have_text('0 en ligne')
         if pdf:
             teacher.locator("#page").select_option("4")
             expect(student.locator("#stage img")).to_have_attribute("src", "/slide/4")
             student.wait_for_function("document.querySelector('#stage img').naturalWidth > 0")
+        else:
+            for number in ("2", "3", "4", "1"):
+                teacher.locator("#page").select_option(number)
+                expect(student.locator("#page")).to_have_value(number)
+                for page in (teacher, student):
+                    assert page.locator(".sheet p").bounding_box()["height"] > 0
+                    assert page.evaluate("""document.querySelector('.sheet p').getBoundingClientRect().bottom
+                        <= document.querySelector('.sheet footer').getBoundingClientRect().top"""), number
         student.locator("#zoom").click()
         student.locator("#exit").click()
         student.locator(".choice").nth(1).click()

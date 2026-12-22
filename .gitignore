@@ -1,0 +1,30 @@
+# Confidential assignment documents
+requirements/
+PROMPT.md
+
+# Environment variables
+.env
+.env.local
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Node.js
+node_modules/
+
+# Build files
+dist/
+build/
+.next/
+
+# IDE
+.vscode/
+
+# System files
+.DS_Store
+Thumbs.db

@@ -10,37 +10,40 @@
 </head>
 <body>
 <header><nav>
-<strong class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#153f35"/><path d="M8 19v5m6-11v14m7-19v15m6-11v5" stroke="#dcf890" stroke-width="4" stroke-linecap="round"/></svg>Tempo</strong>
+<strong class="brand"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="12" fill="#4946df"/><path d="M9 18v5m7-11v16m7-20v15" stroke="white" stroke-width="4" stroke-linecap="round"/><path d="M30 14v5" stroke="#77f0ca" stroke-width="4" stroke-linecap="round"/></svg>Tempo</strong>
 <span id="role"></span><span id="status" role="status">Connexion…</span>
 </nav></header>
 <main>
-<div class="heading"><div><small>FINANCE DURABLE</small><h1>Article 29 LEC</h1></div>
-<a href="/eleve" target="_blank" rel="noopener" hidden id="invite">Ouvrir la vue étudiant ↗</a></div>
+<div class="heading"><div><small data-icon="book">Finance durable</small><h1>Article 29 LEC</h1></div>
+<a href="/eleve" target="_blank" rel="noopener" hidden id="invite" data-icon="arrow">Vue étudiant</a></div>
+<div id="loading" role="status">Chargement du cours…</div>
 <div class="layout" hidden id="layout">
 <section>
 <div class="card viewer">
 <div id="stage" tabindex="0" role="button" aria-label="Agrandir la diapositive"></div>
+<div class="rail"><div id="progress"></div></div>
 <div class="controls">
-<button id="prev" aria-label="Page précédente">←</button>
+<span id="source" data-icon="book"></span>
+<button id="prev" aria-label="Page précédente" data-icon="prev"></button>
 <label>Page <select id="page" aria-label="Page du cours"></select> <span id="total"></span></label>
-<button id="next" aria-label="Page suivante">→</button>
-<button id="zoom" aria-label="Agrandir">⛶</button>
+<button id="next" aria-label="Page suivante" data-icon="next"></button>
+<button id="zoom" aria-label="Agrandir" data-icon="expand"></button>
 </div></div>
-<div id="quiz" class="card"></div>
+<div aria-live="polite" id="quiz" class="card"></div>
 </section>
 <aside>
 <section class="card panel">
-<div class="row"><h2 id="pulse"></h2><span id="people"></span></div>
+<div class="row"><h2 data-icon="pulse" id="pulse"></h2><span id="people"></span></div>
 <div id="feedback"></div>
 </section>
 <section class="card panel">
-<div class="row"><h2 id="inbox"></h2><span id="amount"></span></div>
+<div class="row"><h2 data-icon="chat" id="inbox"></h2><span id="amount"></span></div>
 <div id="questions"></div>
-<form hidden id="form"><textarea required maxlength="240" aria-label="Votre question" placeholder="Quelle notion souhaitez-vous approfondir ?"></textarea>
-<button class="primary">Envoyer anonymement →</button></form>
+<form hidden id="form"><textarea required maxlength="240" aria-label="Votre question" placeholder="Votre question sur cette page…"></textarea>
+<output id="length">0 / 240</output><button class="primary" data-icon="send">Envoyer anonymement</button></form>
 </section>
 </aside></div>
 </main>
-<dialog><button id="exit" aria-label="Fermer">Fermer ×</button><div id="large"></div></dialog>
+<dialog aria-label="Support agrandi"><button id="exit" aria-label="Fermer" data-icon="close">Fermer</button><div id="large"></div></dialog>
 <div id="toast" role="status" hidden></div>
 </body></html>

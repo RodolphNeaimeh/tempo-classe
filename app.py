@@ -13,7 +13,8 @@ from classroom import Classroom
 from lesson import SAMPLE
 
 ROOT = Path(__file__).resolve().parent
-FILES = {"/": ("index.html", "text/html"), "/eleve": ("index.html", "text/html"),
+FILES = {"/manrope.woff2": ("manrope.woff2", "font/woff2"),
+         "/": ("index.html", "text/html"), "/eleve": ("index.html", "text/html"),
          "/app.js": ("app.js", "text/javascript"), "/style.css": ("style.css", "text/css")}
 
 
@@ -34,7 +35,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path in FILES:
             name, mime = FILES[self.path]
-            return self.reply((ROOT / "static" / name).read_bytes(), mime + "; charset=utf-8")
+            return self.reply((ROOT / "static" / name).read_bytes(), mime + "; charset=utf-8" if mime.startswith("text/") else mime)
         match = re.fullmatch(r"/slide/(\d{1,4})", self.path)
         if match and self.server.pdf and 1 <= int(match[1]) <= self.server.room.pages:
             try:

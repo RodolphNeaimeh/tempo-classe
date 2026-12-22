@@ -1,5 +1,6 @@
 # Confidential assignment documents
 requirements/
+*.pdf
 PROMPT.md
 
 # Environment variables

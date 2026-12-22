@@ -32,6 +32,7 @@ def exercise(browser, pdf=None):
         student.locator("form button").click()
         expect(teacher.locator("article")).to_have_count(1)
         if not pdf:
+            expect(student.locator('#toast')).to_be_hidden()
             teacher.screenshot(path="docs/professeur.png", full_page=True)
             student.screenshot(path="docs/etudiant.png", full_page=True)
         teacher.locator("article button").click()
@@ -40,7 +41,8 @@ def exercise(browser, pdf=None):
         teacher.locator("[data-action=review]").click()
         expect(student.locator(".correct")).to_have_count(1)
         teacher.get_by_text("Revoter").click()
-        student.locator(".option").nth(1 if pdf else 2).click()
+        expect(student.locator('#quiz')).to_contain_text('TOUR 2')
+        student.locator('.option').first.click()
         teacher.locator("[data-action=review]").click()
         expect(student.get_by_text("Bonne réponse !")).to_be_visible()
         expect(teacher.locator("#quiz")).to_contain_text("Tour 2 : 1/1")

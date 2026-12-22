@@ -27,7 +27,7 @@ class Classroom:
             elif action == "resolve" and type(value) is int and 0 <= value < len(self.questions):
                 self.questions[value]["done"] = True
                 return
-            elif action == "quiz" and self.phase in ("idle", "review"):
+            elif action == "quiz" and self.phase in ("idle", "review") and len(self.rounds) < 2:
                 self.rounds.append({})
                 self.phase = "vote"
             elif action == "review" and self.phase == "vote" and self.rounds[-1]:
@@ -52,7 +52,7 @@ class Classroom:
         if not teacher:
             self.seen[student] = now
         votes = self.signals.get(self.page, {})
-        title, prompt, choices, correct, explanation = lesson(self.page, self.sample)
+        title, prompt, choices, correct, explanation = lesson(self.page, self.sample, len(self.rounds))
         state = dict(page=self.page, pages=self.pages, sample=self.sample, version=self.version,
                      phase=self.phase, title=title, attempt=len(self.rounds))
         if teacher:
@@ -67,4 +67,7 @@ class Classroom:
                 state["results"] = [[list(r.values()).count(i) for i in range(3)] for r in self.rounds]
             if self.phase == "review":
                 state.update(correct=correct, explanation=explanation)
+                if teacher:
+                    state['scores'] = [list(r.values()).count(lesson(self.page, self.sample, i)[3])
+                                       for i, r in enumerate(self.rounds, 1)]
         return state

@@ -1,5 +1,8 @@
 """Original teaching prompts keyed to PDF page numbers."""
 
+from practice import FOLLOW_UP
+
+
 LESSONS = {
     4: ("Le seuil de publication", "Un fonds gère 620 M€. Que prévoit le cours ?",
         ["Une publication facultative", "Un rapport dédié", "Un bilan tous les cinq ans"], 1,
@@ -32,6 +35,6 @@ SAMPLE = [
 ]
 
 
-def lesson(page, sample):
+def lesson(page, sample, attempt=1):
     index = SAMPLE[page - 1][3] if sample else max(k for k in LESSONS if k <= max(page, 4))
-    return LESSONS[index]
+    return (FOLLOW_UP if attempt == 2 else LESSONS)[index]

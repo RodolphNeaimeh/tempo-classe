@@ -1,0 +1,21 @@
+"""Parallel questions for checking transfer after the first correction."""
+FOLLOW_UP = {
+    4: ("Le seuil de publication", "Quel fonds franchit le seuil étudié ?",
+        ["Un fonds de 510 M€", "Un fonds de 430 M€", "Un fonds de 250 M€"], 0,
+        "Seul le premier dépasse 500 M€. Vérifiez toujours l’unité des montants comparés."),
+    7: ("Les moyens internes", "Trois personnes consacrent chacune la moitié de leur temps à l’ESG. Combien d’ETP ?",
+        ["3", "0,5", "1,5"], 2, "Additionnez les fractions de poste. Trois fois 0,5 donne 1,5 équivalent temps plein."),
+    10: ("La taxonomie européenne", "Un rapport donne uniquement la part éligible. Quelle information manque pour juger de l’alignement ?",
+         ["Le nom du directeur", "La part qui satisfait les critères", "Le nombre de salariés"], 1,
+         "Il faut distinguer le périmètre des activités concernées de celles qui respectent effectivement les critères."),
+    11: ("La trajectoire climat", "Avec un pas de cinq ans à partir de 2030, quel est le prochain jalon ?",
+         ["2031", "2035", "2050"], 1, "Le calendrier intermédiaire permet de suivre la trajectoire avant 2050."),
+    15: ("Les risques ESG", "Une nouvelle norme carbone rend un procédé coûteux. De quel risque s’agit-il ?",
+         ["Transition", "Inondation", "Sécheresse"], 0, "Le surcoût vient d’une évolution des règles qui accompagnent la transition."),
+    20: ("Impact ou dépendance ?", "Des rejets agricoles dégradent la qualité de l’eau. Quel lien décrit cette phrase ?",
+         ["Un impact", "Une dépendance", "Une mesure de gouvernance"], 0,
+         "La ferme agit sur le milieu. Si l’eau polluée empêchait ensuite l’irrigation, on parlerait de dépendance."),
+    23: ("Lire un rapport", "Quel élément rend une conclusion vérifiable par un autre binôme ?",
+         ["La longueur du rapport", "La réputation de la marque", "Une citation localisée"], 2,
+         "Le lecteur doit pouvoir retrouver la preuve et vérifier son interprétation."),
+}

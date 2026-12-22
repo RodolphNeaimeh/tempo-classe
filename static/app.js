@@ -152,13 +152,13 @@ function quizHTML(s) {
   })
   if (review) {
     if (teacher) {
-      html += '<p>Bonnes réponses · '+s.results.map((r,i)=>`Tour ${i+1} : ${r[s.correct]}/${sum(r)}`).join(' → ')+'</p>'
+      html += '<p>Bonnes réponses · '+s.results.map((r,i)=>`Tour ${i+1} : ${s.scores[i]}/${sum(r)}`).join(' → ')+'</p>'
     } else {
       html += `<p><b>${s.answer===null?'Tour terminé':s.answer===s.correct?'Bonne réponse !':'À revoir'}</b></p>`
     }
     html += `<p>${s.explanation}</p>`
   } else if (!teacher && s.answer!==null) html += '<p>Réponse reçue. En attente de la correction…</p>'
-  if (teacher) html += `<div class="row"><button class="secondary" data-action="close">Terminer</button>${review?'<button data-action="quiz">Revoter</button>':`<button data-action="review" ${sum(results)?'':'disabled'}>Corriger (${sum(results)})</button>`}</div>`
+  if (teacher) html += `<div class="row"><button class="secondary" data-action="close">Terminer</button>${review?(s.attempt===1?'<button data-action="quiz">Revoter sur un autre cas</button>':''):`<button data-action="review" ${sum(results)?'':'disabled'}>Corriger (${sum(results)})</button>`}</div>`
   return html
 }
 

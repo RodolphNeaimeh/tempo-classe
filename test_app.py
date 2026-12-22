@@ -47,8 +47,9 @@ class Tests(unittest.TestCase):
         self.act("review", teacher=True)
         self.assertEqual(self.room.snapshot(False, "a")["correct"], 2)
         self.act("quiz", teacher=True)
-        self.act("answer", 2)
-        self.assertEqual(self.room.snapshot(True, "")["results"], [[0, 1, 0], [0, 0, 1]])
+        self.act("answer", 0)
+        self.act("review", teacher=True)
+        self.assertEqual(self.room.snapshot(True, "")["scores"], [0, 1])
 
     def test_concurrent_class(self):
         with Server(("127.0.0.1", 0)) as server:
